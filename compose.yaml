@@ -1,0 +1,13 @@
+services:
+  tests:
+    build: .
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ${MANAGER_DIR:-../icalendar-manager}/parser
+        target: /parser
+        read_only: true
+        bind:
+          create_host_path: false
+      - .:/stresser:ro
+    entrypoint: ["/bin/sh", "/stresser/run-tests.sh"]

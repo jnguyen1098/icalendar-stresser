@@ -1,0 +1,4 @@
+# Invalid line endings and extensions are part of the test inputs.
+bin/TEST/** -text
+Makefile text eol=lf
+run-tests.sh text eol=lf

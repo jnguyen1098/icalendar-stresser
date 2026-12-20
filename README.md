@@ -1,6 +1,6 @@
 # iCalendar Stresser
 
-### [Installation](https://github.com/jnguyen1098/iCalendarStresser/wiki/Installation) | [Screenshots](#screenshots) | [Glossary](https://github.com/jnguyen1098/iCalendarStresser/wiki/Glossary)
+### [Quick start](#run-against-icalendar-manager) | [Original installation](https://github.com/jnguyen1098/iCalendarStresser/wiki/Installation) | [Screenshots](#screenshots) | [Glossary](https://github.com/jnguyen1098/iCalendarStresser/wiki/Glossary)
 
 This release consists of four test harnesses that contain a combined total of over 5000 automated test cases used to test three functions of the [CIS\*2750 iCalendar web app](https://github.com/jnguyen1098/iCalendarManager): `createCalendar()`, `writeCalendar()`, and `validateCalendar()`. I developed these test harnesses from scratch in C alongside the development of my iCalendar web app during the course. This project was to take place over the course of one academic semester at the University of Guelph and accounted for a majority of the grade.
 
@@ -10,6 +10,43 @@ iCalendarStresser consists of:
 * four `.c` files that automate the testing process by means of API calls
 * a repository of 96 iCalendar (`*.ics`) test cases organized by [error](https://github.com/jnguyen1098/iCalendarStresser/wiki/Error-Codes) invoked (credits to [BenFort](https://github.com/BenFort) and other people in my cohort for contributing many of these cases for the harness)
 * a `Makefile` that automates the test running process
+
+## Run against iCalendar Manager
+
+Install Docker Desktop with Linux containers or Docker Engine with Compose v2.
+Clone [iCalendar Manager](https://github.com/jnguyen1098/icalendar-manager) and
+this repository into the same parent directory.
+
+```text
+icalendar-manager/
+icalendar-stresser/
+```
+
+From `icalendar-stresser`, run
+
+```sh
+docker compose run --rm tests
+```
+
+The first run builds the Linux toolchain image. Each run compiles the current
+Manager parser and all four C harnesses in a disposable container. Both checkouts
+are read-only. The web server and MySQL can stay stopped. If Manager is elsewhere,
+set `MANAGER_DIR` to its repository root.
+
+For a slower memory check, run `docker compose run --rm tests valgrind`.
+The original Makefile targets remain available for native builds.
+
+### Reading the result
+
+The runner checks the printed results because the original C programs can exit
+successfully after an assertion fails. It runs every suite and returns a nonzero
+status for a failed check or execution error.
+
+The original Manager revision `9bc2ec0` scores **5,479/5,483** on validation.
+Four cases expect `INV_ALARM` for a `DISPLAY` action and receive `OK`.
+That result produces exit code 1 even when the other suites pass. The parsing
+suite also includes exploratory inputs with no expected error code. They do
+not count toward its 81 scored checks.
 
 ## Summary of Tests
 * **A1harness ([wiki](https://github.com/jnguyen1098/iCalendarStresser/wiki/The-A1-Harness))**—iCalendar parsing stress test; tests `createCalendar()`'s ability to parse valid and invalid calendar files correctly 

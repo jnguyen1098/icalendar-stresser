@@ -31,22 +31,22 @@ all: compileHarness1 compileHarness2 compileHarness3 compileHarness4
 # Compile Test Harness 1 (A1 createCalendar error code assertions)
 compileHarness1: src/A1harness.c
 	$(CC) $(CFLAGS) -c -fPIC src/A1harness.c -o bin/A1m1.o -Iinclude
-	$(CC) $(CFLAGS) $(CLINK) -o bin/A1m1 bin/A1m1.o -Iinclude
+	$(CC) $(CFLAGS) -o bin/A1m1 bin/A1m1.o $(CLINK)
 
 # Compile Test Harness 2 (A2 writeCalendar calendar writing assertions)
 compileHarness2: src/A2m1harness.c
 	$(CC) $(CFLAGS) -c -fPIC src/A2m1harness.c -o bin/A2m1.o -Iinclude
-	$(CC) $(CFLAGS) $(CLINK) -o bin/A2m1 bin/A2m1.o -Iinclude
+	$(CC) $(CFLAGS) -o bin/A2m1 bin/A2m1.o $(CLINK)
 
 # Compile Test Harness 3 (A2 validateCalendar error code assertions)
 compileHarness3: src/A2m2harness.c
 	$(CC) $(CFLAGS) -c -fPIC src/A2m2harness.c -o bin/A2m2.o -Iinclude
-	$(CC) $(CFLAGS) $(CLINK) -o bin/A2m2 bin/A2m2.o -Iinclude
+	$(CC) $(CFLAGS) -o bin/A2m2 bin/A2m2.o $(CLINK)
 
 # Compile Test Harness 4 (A2 validateCalendar precedence vulnerability check)
 compileHarness4: src/A2m2harnessv.c
 	$(CC) $(CFLAGS) -c -fPIC src/A2m2harnessv.c -o bin/A2m2v.o -Iinclude
-	$(CC) $(CFLAGS) $(CLINK) -o bin/A2m2v bin/A2m2v.o -Iinclude
+	$(CC) $(CFLAGS) -o bin/A2m2v bin/A2m2v.o $(CLINK)
 
 ###############################################################################
 
