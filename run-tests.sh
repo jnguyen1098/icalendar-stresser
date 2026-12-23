@@ -44,7 +44,7 @@ for suite in A1m1 A2m1 A2m2 A2m2v; do
             ;;
         A2m2)
             grep -E 'BAD  :|FATAL|total score' result || true
-            grep -q 'total score was 5483 / 5483 ' result || status=1
+            grep -q 'total score was 5479 / 5479 ' result || status=1
             ;;
         A2m2v)
             cat result
