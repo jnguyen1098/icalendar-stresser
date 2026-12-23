@@ -5129,7 +5129,7 @@ int main(void)
     // adding unlimited event properties
     char *okUnlimited[] = 
     {
-        "ATTACH", "ATTENDEE", "CATEGORIES", "COMMENT", "CONTACT", "EXDATE", "REQUEST-STATUS",
+        "ATTACH", "ATTENDEE", "CATEGORIES", "COMMENT", "CONTACT", "EXDATE",
         "RELATED-TO", "RESOURCES", "RDATE", "RRULE" , NULL
     };
 
